@@ -1,0 +1,10 @@
+# Versions are the ones the runs were done with (conda env wzenv3,
+# Python 3.11, CUDA 12.1). Nothing here is pinned tightly on purpose except
+# torch, whose 2.4/2.5 split changes torch.load's weights_only default.
+torch==2.4.1
+torch-geometric==2.8.0
+rdkit==2026.3.3
+scikit-learn==1.7.2
+numpy
+tqdm
+fcd==1.2.2

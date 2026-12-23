@@ -1,0 +1,23 @@
+# The large checkpoints go to the GitHub Release, not the repo: the backbone
+# is 52 MB and each finetuned model ~80 MB. The surrogate is 44 KB, so it is
+# committed -- scoring then works straight from a clone.
+ckpt/*.pt
+ckpt/*.pt.raw
+!ckpt/surrogate_h32.pt
+
+# Rebuildable from the SemDB file in one pass.
+data/cache/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- dataset content: never commit --------------------------------------
+# SemDB itself is not redistributable. These are extracts of it: molecule
+# lists, molecule+label rows, or the real property pairs the evaluation
+# conditions were drawn from. Regenerable by anyone who holds the dataset.
+data/guacamol_train_excluded.smi
+data/cond_sets/
+results*/*.smi
+results*/*_scored.csv
+ckpt/*_split.pkl

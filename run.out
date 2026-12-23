@@ -1,0 +1,312 @@
+START Tue Dec 22 10:51:39 AM UTC 2026  device=cuda:0  seed=0  n_generate=2000  out=results
+SKIP surrogate (already trained: ckpt/surrogate_h32.pt)
+=============== hof_density_xattn_m1_lora  Tue Dec 22 10:51:39 AM UTC 2026 ===============
+/home/grads/wzhan24/.conda/envs/wzenv3/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+[xattn_m1/lora] ckpt/backbone_plain.pt | 19.62M params (6.574M of them new)
+[semdb] pool loaded from cache: 2777 molecules (/data/home/grads/wzhan24/2026projects/intern/molgene_cond_hof_density/data/cache/semdb2991_hof_density_nostereo.pkl)
+[xattn_m1/lora] pool 2777 -> finetune 1500 / holdout 200 / reference 1077
+       hof  mean    408.945  std   506.508  range   5563.900
+   density  mean      1.793  std     0.235  range      3.056
+[cond] froze 2000 evaluation conditions -> /data/home/grads/wzhan24/2026projects/intern/molgene_cond_hof_density/data/cond_sets/semdb_seed0_n2000.json
+[lora] r=8 alpha=16.0 targets=attn+ffn | LoRA 0.344M + condition 6.574M trainable, backbone 13.04M frozen
+[lora] holdout NLL/token before finetuning: 1.160299
+[xattn_m1/lora] epochs: starting (200 items) ...
+[xattn_m1/lora] epoch 1/200 train 0.7983 holdout 0.6459  *
+[xattn_m1/lora] epoch 2/200 train 0.6359 holdout 0.5834  *
+[xattn_m1/lora] epoch 3/200 train 0.5745 holdout 0.5413  *
+[xattn_m1/lora] epoch 4/200 train 0.5385 holdout 0.5217  *
+[xattn_m1/lora] epoch 5/200 train 0.5158 holdout 0.5017  *
+[xattn_m1/lora] epoch 6/200 train 0.4982 holdout 0.4943  *
+[xattn_m1/lora] epoch 7/200 train 0.4811 holdout 0.4827  *
+[xattn_m1/lora] epoch 8/200 train 0.4701 holdout 0.4724  *
+[xattn_m1/lora] epoch 9/200 train 0.4600 holdout 0.4663  *
+[xattn_m1/lora] epoch 10/200 train 0.4518 holdout 0.4607  *
+[xattn_m1/lora] epochs: 5% (10/200)
+[xattn_m1/lora] epoch 11/200 train 0.4388 holdout 0.4605  *
+[xattn_m1/lora] epoch 12/200 train 0.4348 holdout 0.4566  *
+[xattn_m1/lora] epoch 13/200 train 0.4250 holdout 0.4541  *
+[xattn_m1/lora] epoch 14/200 train 0.4188 holdout 0.4500  *
+[xattn_m1/lora] epoch 15/200 train 0.4110 holdout 0.4427  *
+[xattn_m1/lora] epoch 18/200 train 0.3953 holdout 0.4390  *
+[xattn_m1/lora] epoch 19/200 train 0.3854 holdout 0.4373  *
+[xattn_m1/lora] epoch 20/200 train 0.3840 holdout 0.4344  *
+[xattn_m1/lora] epochs: 10% (20/200)
+[xattn_m1/lora] epoch 22/200 train 0.3750 holdout 0.4280  *
+[xattn_m1/lora] epoch 25/200 train 0.3593 holdout 0.4287
+[xattn_m1/lora] epoch 27/200 train 0.3532 holdout 0.4260  *
+[xattn_m1/lora] epoch 29/200 train 0.3432 holdout 0.4240  *
+[xattn_m1/lora] epoch 30/200 train 0.3420 holdout 0.4303
+[xattn_m1/lora] epochs: 15% (30/200)
+[xattn_m1/lora] epoch 35/200 train 0.3240 holdout 0.4339
+[xattn_m1/lora] epoch 40/200 train 0.3087 holdout 0.4294
+[xattn_m1/lora] epochs: 20% (40/200)
+[xattn_m1/lora] epoch 45/200 train 0.2983 holdout 0.4330
+[xattn_m1/lora] epoch 49/200 train 0.2859 holdout 0.4380
+[xattn_m1/lora] early stop at epoch 49
+[xattn_m1/lora] best holdout NLL/token 0.423972 at epoch 29 (source 1.160299)
+generating 2000: starting (4 items) ...
+generating 2000: 25% (1/4)
+generating 2000: 50% (2/4)
+generating 2000: 75% (3/4)
+generating 2000: 100% (4/4)
+[fcd] loading ChemNet reference model (first call only, can take a while) ...
+/home/grads/wzhan24/.conda/envs/wzenv3/lib/python3.11/site-packages/fcd/fcd.py:42: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_config = torch.load(model_path)
+[fcd] reference model loaded
+[fcd] 1679 generated vs 1077 reference ...
+[fcd] done: 1.7560
+[gen] 2000 generations -> results/hof_density_xattn_m1_lora.smi
+[ckpt] -> ckpt/hof_density_xattn_m1_lora.pt
+{
+  "arm": "xattn_m1",
+  "backbone_adapt": "lora",
+  "dataset": "semdb2991_hof_density",
+  "seed": 0,
+  "conditional": true,
+  "checkpoint": "ckpt/backbone_plain.pt",
+  "condition_names": [
+    "hof",
+    "density"
+  ],
+  "splits": {
+    "finetune": 1500,
+    "holdout": 200,
+    "reference": 1077,
+    "pool": 2777
+  },
+  "n_params_total": 19615881,
+  "n_params_cond": 6574080,
+  "normalizer": {
+    "mean": [
+      408.9446866666664,
+      1.792899333333334
+    ],
+    "std": [
+      506.50788971028686,
+      0.23549593598663668
+    ],
+    "range": [
+      5563.9,
+      3.056
+    ]
+  },
+  "oracle": {
+    "method": "GNN surrogate",
+    "scored_by": "score_surrogate.py"
+  },
+  "out_smiles": "results/hof_density_xattn_m1_lora.smi",
+  "lora": {
+    "r": 8,
+    "alpha": 16.0,
+    "targets": "attn+ffn",
+    "adapted_weights": [
+      "layer0.self_attn.in_proj_weight(qkv)",
+      "layer0.self_attn.out_proj.weight",
+      "layer0.linear1.weight",
+      "layer0.linear2.weight",
+      "layer1.self_attn.in_proj_weight(qkv)",
+      "layer1.self_attn.out_proj.weight",
+      "layer1.linear1.weight",
+      "layer1.linear2.weight",
+      "layer2.self_attn.in_proj_weight(qkv)",
+      "layer2.self_attn.out_proj.weight",
+      "layer2.linear1.weight",
+      "layer2.linear2.weight",
+      "layer3.self_attn.in_proj_weight(qkv)",
+      "layer3.self_attn.out_proj.weight",
+      "layer3.linear1.weight",
+      "layer3.linear2.weight",
+      "layer4.self_attn.in_proj_weight(qkv)",
+      "layer4.self_attn.out_proj.weight",
+      "layer4.linear1.weight",
+      "layer4.linear2.weight",
+      "layer5.self_attn.in_proj_weight(qkv)",
+      "layer5.self_attn.out_proj.weight",
+      "layer5.linear1.weight",
+      "layer5.linear2.weight"
+    ],
+    "n_params_lora": 344064
+  },
+  "n_params_trained": 6918144,
+  "training": {
+    "holdout_nll_per_token": 0.4239717840042971,
+    "best_epoch": 29,
+    "holdout_nll_per_token_source": 1.1602994770815223
+  },
+  "train_seconds": 113.28595280647278,
+  "generation": {
+    "n_total": 2000,
+    "n_valid": 1785,
+    "validity": 0.8925,
+    "uniqueness": 0.9406162464985994,
+    "novelty": 0.9797498511018463,
+    "internal_diversity": 0.8725325259195467,
+    "fcd": 1.7559933422818261,
+    "n_unique_valid": 1679,
+    "n_reference": 1077
+  }
+}
+[io] results saved to results/hof_density_xattn_m1_lora.json
+
+Condition-following is not scored yet. Next:
+  python score_surrogate.py --results_json results/hof_density_xattn_m1_lora.json
+=============== hof_density_xattn_m1_full  Tue Dec 22 10:54:07 AM UTC 2026 ===============
+/home/grads/wzhan24/.conda/envs/wzenv3/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+[xattn_m1/full] ckpt/backbone_plain.pt | 19.62M params (6.574M of them new)
+[semdb] pool loaded from cache: 2777 molecules (/data/home/grads/wzhan24/2026projects/intern/molgene_cond_hof_density/data/cache/semdb2991_hof_density_nostereo.pkl)
+[xattn_m1/full] pool 2777 -> finetune 1500 / holdout 200 / reference 1077
+       hof  mean    408.945  std   506.508  range   5563.900
+   density  mean      1.793  std     0.235  range      3.056
+[cond] reusing frozen condition set /data/home/grads/wzhan24/2026projects/intern/molgene_cond_hof_density/data/cond_sets/semdb_seed0_n2000.json
+[full] holdout NLL/token before finetuning: 1.160299
+[xattn_m1/full] epochs: starting (200 items) ...
+[xattn_m1/full] epoch 1/200 train 0.7473 holdout 0.5981  *
+[xattn_m1/full] epoch 2/200 train 0.5862 holdout 0.5513  *
+[xattn_m1/full] epoch 3/200 train 0.5339 holdout 0.5157  *
+[xattn_m1/full] epoch 4/200 train 0.4999 holdout 0.5032  *
+[xattn_m1/full] epoch 5/200 train 0.4750 holdout 0.4789  *
+[xattn_m1/full] epoch 6/200 train 0.4531 holdout 0.4761  *
+[xattn_m1/full] epoch 7/200 train 0.4315 holdout 0.4577  *
+[xattn_m1/full] epoch 8/200 train 0.4163 holdout 0.4556  *
+[xattn_m1/full] epoch 9/200 train 0.4042 holdout 0.4458  *
+[xattn_m1/full] epoch 10/200 train 0.3920 holdout 0.4382  *
+[xattn_m1/full] epochs: 5% (10/200)
+[xattn_m1/full] epoch 11/200 train 0.3758 holdout 0.4376  *
+[xattn_m1/full] epoch 12/200 train 0.3674 holdout 0.4324  *
+[xattn_m1/full] epoch 13/200 train 0.3592 holdout 0.4310  *
+[xattn_m1/full] epoch 14/200 train 0.3481 holdout 0.4271  *
+[xattn_m1/full] epoch 15/200 train 0.3393 holdout 0.4232  *
+[xattn_m1/full] epoch 20/200 train 0.3036 holdout 0.4290
+[xattn_m1/full] epochs: 10% (20/200)
+[xattn_m1/full] epoch 25/200 train 0.2769 holdout 0.4239
+[xattn_m1/full] epoch 30/200 train 0.2587 holdout 0.4329
+[xattn_m1/full] epochs: 15% (30/200)
+[xattn_m1/full] epoch 35/200 train 0.2430 holdout 0.4398
+[xattn_m1/full] early stop at epoch 35
+[xattn_m1/full] best holdout NLL/token 0.423169 at epoch 15 (source 1.160299)
+generating 2000: starting (4 items) ...
+generating 2000: 25% (1/4)
+generating 2000: 50% (2/4)
+generating 2000: 75% (3/4)
+generating 2000: 100% (4/4)
+[fcd] loading ChemNet reference model (first call only, can take a while) ...
+/home/grads/wzhan24/.conda/envs/wzenv3/lib/python3.11/site-packages/fcd/fcd.py:42: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_config = torch.load(model_path)
+[fcd] reference model loaded
+[fcd] 1733 generated vs 1077 reference ...
+[fcd] done: 1.7197
+[gen] 2000 generations -> results/hof_density_xattn_m1_full.smi
+[ckpt] -> ckpt/hof_density_xattn_m1_full.pt
+{
+  "arm": "xattn_m1",
+  "backbone_adapt": "full",
+  "dataset": "semdb2991_hof_density",
+  "seed": 0,
+  "conditional": true,
+  "checkpoint": "ckpt/backbone_plain.pt",
+  "condition_names": [
+    "hof",
+    "density"
+  ],
+  "splits": {
+    "finetune": 1500,
+    "holdout": 200,
+    "reference": 1077,
+    "pool": 2777
+  },
+  "n_params_total": 19615881,
+  "n_params_cond": 6574080,
+  "normalizer": {
+    "mean": [
+      408.9446866666664,
+      1.792899333333334
+    ],
+    "std": [
+      506.50788971028686,
+      0.23549593598663668
+    ],
+    "range": [
+      5563.9,
+      3.056
+    ]
+  },
+  "oracle": {
+    "method": "GNN surrogate",
+    "scored_by": "score_surrogate.py"
+  },
+  "out_smiles": "results/hof_density_xattn_m1_full.smi",
+  "n_params_trained": 19615881,
+  "training": {
+    "holdout_nll_per_token": 0.4231694297362328,
+    "best_epoch": 15,
+    "holdout_nll_per_token_source": 1.1602994770815223
+  },
+  "train_seconds": 81.59513735771179,
+  "generation": {
+    "n_total": 2000,
+    "n_valid": 1822,
+    "validity": 0.911,
+    "uniqueness": 0.9511525795828759,
+    "novelty": 0.9803808424697057,
+    "internal_diversity": 0.876791791919002,
+    "fcd": 1.7196706916957538,
+    "n_unique_valid": 1733,
+    "n_reference": 1077
+  }
+}
+[io] results saved to results/hof_density_xattn_m1_full.json
+
+Condition-following is not scored yet. Next:
+  python score_surrogate.py --results_json results/hof_density_xattn_m1_full.json
+=============== hof_density_xattn_m1_lora scoring  Tue Dec 22 10:56:04 AM UTC 2026 ===============
+[score] 2000 generations from /data/home/grads/wzhan24/2026projects/intern/molgene_cond_hof_density/results/hof_density_xattn_m1_lora.smi
+[score] surrogate ckpt/surrogate_h32.pt on cpu
+[score]   its own held-out hof: MAE 156.6574  r 0.8891
+[score]   its own held-out density: MAE 0.0588  r 0.9397
+[score] surrogate: starting (7 items) ...
+[score] surrogate: 14% (1/7)
+[score] surrogate: 29% (2/7)
+[score] surrogate: 43% (3/7)
+[score] surrogate: 57% (4/7)
+[score] surrogate: 71% (5/7)
+[score] surrogate: 86% (6/7)
+[score] surrogate: 100% (7/7)
+[io] results saved to results/hof_density_xattn_m1_lora.json
+[score] per-molecule -> results/hof_density_xattn_m1_lora_scored.csv
+
+=== condition following ===
+scored 1785 of 2000 generations
+     hof  MAE   268.0091  NMAE 0.0482  bias   +14.3504  r 0.7188
+ density  MAE     0.0971  NMAE 0.0318  bias    +0.0114  r 0.8565
+    mean  NMAE 0.0400
+=============== hof_density_xattn_m1_full scoring  Tue Dec 22 10:56:12 AM UTC 2026 ===============
+[score] 2000 generations from /data/home/grads/wzhan24/2026projects/intern/molgene_cond_hof_density/results/hof_density_xattn_m1_full.smi
+[score] surrogate ckpt/surrogate_h32.pt on cpu
+[score]   its own held-out hof: MAE 156.6574  r 0.8891
+[score]   its own held-out density: MAE 0.0588  r 0.9397
+[score] surrogate: starting (8 items) ...
+[score] surrogate: 12% (1/8)
+[score] surrogate: 25% (2/8)
+[score] surrogate: 38% (3/8)
+[score] surrogate: 50% (4/8)
+[score] surrogate: 62% (5/8)
+[score] surrogate: 75% (6/8)
+[score] surrogate: 88% (7/8)
+[score] surrogate: 100% (8/8)
+[io] results saved to results/hof_density_xattn_m1_full.json
+[score] per-molecule -> results/hof_density_xattn_m1_full_scored.csv
+
+=== condition following ===
+scored 1822 of 2000 generations
+     hof  MAE   288.4363  NMAE 0.0518  bias    -0.1507  r 0.6778
+ density  MAE     0.1096  NMAE 0.0359  bias    -0.0062  r 0.7924
+    mean  NMAE 0.0439
+[collate] 2 runs -> results/table.csv
+
+| backbone_adapt | n_params_trained_m | nll_source | nll_best | best_epoch | validity | uniqueness | novelty | internal_diversity | fcd | n_scored | nmae_hof | mae_hof | bias_hof | r_hof | nmae_density | mae_density | bias_density | r_density | nmae_mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full | 19.6159 | 1.1603 | 0.423169 | 15 | 0.911 | 0.951153 | 0.980381 | 0.876792 | 1.71967 | 1822 | 0.0518407 | 288.436 | -0.150735 | 0.67782 | 0.0358707 | 0.109621 | -0.0061588 | 0.792376 | 0.0438557 |
+| lora | 6.91814 | 1.1603 | 0.423972 | 29 | 0.8925 | 0.940616 | 0.97975 | 0.872533 | 1.75599 | 1785 | 0.0481693 | 268.009 | 14.3504 | 0.718757 | 0.0317694 | 0.0970874 | 0.011389 | 0.856475 | 0.0399694 |
+ALL RUNS COMPLETED Tue Dec 22 10:56:15 AM UTC 2026
